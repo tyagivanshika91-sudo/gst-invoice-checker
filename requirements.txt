@@ -1,0 +1,10 @@
+pandas
+numpy
+Faker
+streamlit
+plotly
+openpyxl
+sqlalchemy
+psycopg2-binary
+python-dotenv
+scikit-learn
