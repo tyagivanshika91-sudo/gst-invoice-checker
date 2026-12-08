@@ -16,7 +16,7 @@ WEIGHTS = {
 def main():
     df = pd.read_csv(DATA / "reconciliation_results.csv")
     rows = []
-    for vendor, group in df.groupby(["vendor_id_x", "vendor_name"], dropna=False):
+    for vendor, group in df.groupby(["vendor_id_x", "vendor_name_x"], dropna=False):
         total = len(group)
         exception_mask = group[list(WEIGHTS)].fillna(False).astype(bool).any(axis=1)
         exceptions = int(exception_mask.sum())

@@ -1,272 +1,79 @@
-\# GST Invoice Checker
+# GST Invoice Checker
 
-\### AI-Powered Invoice Reconciliation \& Vendor Risk Analytics
+A portfolio project demonstrating invoice-to-purchase-ledger reconciliation, mismatch detection, vendor risk analytics, PostgreSQL, SQL and Streamlit.
 
+## Important scope note
+This project uses synthetic demonstration data. GSTIN validation checks format only; it does not verify GST registration or legal status. Vendor risk scores are experimental indicators, not official ratings. Tax calculations are simplified for educational demonstration.
 
+## Features
+- Synthetic supplier, invoice and purchase-ledger data generation
+- Detection of missing ledger records, duplicate invoices, amount, tax, GSTIN and date mismatches
+- Experimental vendor risk scoring
+- PostgreSQL storage and SQL analytics
+- Streamlit dashboard with Overview, Mismatch Explorer, Vendor Risk, SQL Insights and exports
+- CSV and Excel report downloads
 
-A Python, PostgreSQL and Streamlit-based analytics project that automates invoice-to-purchase-ledger reconciliation, identifies financial mismatches, and provides vendor risk insights using machine learning.
+## Setup (Windows PowerShell)
+1. Install Python and PostgreSQL.
+2. Extract this project folder.
+3. Open the folder in VS Code.
+4. Create and activate a virtual environment:
 
+   ```powershell
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   ```
 
+5. Install packages:
 
-\## Key Features
+   ```powershell
+   pip install -r requirements.txt
+   ```
 
+6. Copy `.env.example` to `.env` and replace `YOUR_PASSWORD` with your local PostgreSQL password. Never upload `.env` to GitHub.
+7. Create a PostgreSQL database named `gst_invoice_checker`.
+8. Generate demo data and reports:
 
+   ```powershell
+   python src/generate_data.py
+   python src/reconciliation.py
+   python src/vendor_risk.py
+   ```
 
-\- \*\*Invoice Reconciliation:\*\* Identifies missing ledger records, duplicate invoices, amount mismatches, tax mismatches, GSTIN mismatches and date mismatches.
+9. Import CSV data into PostgreSQL:
 
-\- \*\*Vendor Risk Analytics:\*\* Calculates experimental vendor risk scores and categorizes vendors into Low, Medium and High risk.
+   ```powershell
+   python import_data.py
+   ```
 
-\- \*\*AI Anomaly Detection:\*\* Uses Isolation Forest to identify unusual invoice transaction patterns.
+10. Launch the dashboard:
 
-\- \*\*Vendor Intelligence:\*\* Combines traditional vendor risk scores with machine-learning anomaly indicators.
+   ```powershell
+   streamlit run app.py
+   ```
 
-\- \*\*Vendor Investigation:\*\* Provides vendor-level invoice analysis and suspicious transaction details.
+## Existing database
+If you already have generated CSV files and imported tables, back up your `data` folder and `.env` before replacing anything. You can use your existing data with the dashboard and re-import only when needed.
 
-\- \*\*Interactive Dashboard:\*\* Streamlit dashboard with Overview, Mismatch Explorer, Vendor Risk, AI Anomaly Detection, SQL Insights and Export Reports.
+## Project structure
+- `app.py` — Streamlit application
+- `src/` — data generation, reconciliation, risk scoring and GSTIN format validation
+- `data/` — generated CSV files (created by the generator)
+- `sql/` — reusable SQL analysis queries
+- `db_connection.py` — PostgreSQL connection
+- `import_data.py` — CSV-to-PostgreSQL loader
 
-\- \*\*Report Generation:\*\* Download CSV and Excel reports for analysis.
 
+## Streamlit Community Cloud deployment
 
+This repository supports a database-free public demo. When `DATABASE_URL` is not configured, the app automatically generates the synthetic CSV files and runs in **Demo mode**. PostgreSQL is optional for the hosted demo.
 
-\## Technology Stack
+1. Push the project to a public GitHub repository.
+2. In Streamlit Community Cloud, create a new app from that repository.
+3. Set the main file path to `app.py`.
+4. Leave the app Secrets section empty for the database-free demo.
+5. Deploy. The first startup generates 300 vendors, 5,000 invoices, a test purchase ledger, reconciliation results and vendor risk results.
 
+To use PostgreSQL instead, configure `DATABASE_URL` in Streamlit secrets with a valid connection string and ensure the three required tables (`invoices`, `reconciliation_results`, `vendor_risk_report`) exist.
 
-
-| Category | Technologies |
-
-|---|---|
-
-| Programming | Python |
-
-| Database | PostgreSQL |
-
-| Data Analysis | Pandas, NumPy |
-
-| Machine Learning | Scikit-learn, Isolation Forest |
-
-| Visualization | Plotly |
-
-| Dashboard | Streamlit |
-
-| Database Connectivity | SQLAlchemy, Psycopg2 |
-
-| Reporting | CSV, Excel |
-
-
-
-\## Project Architecture
-
-
-
-1\. Synthetic invoice and vendor data generation.
-
-2\. Invoice reconciliation against purchase-ledger records.
-
-3\. Mismatch classification and exception reporting.
-
-4\. Vendor risk scoring and categorization.
-
-5\. Machine-learning anomaly detection.
-
-6\. PostgreSQL storage and SQL-based analytics.
-
-7\. Interactive dashboard and downloadable reports.
-
-
-
-\## Dashboard Modules
-
-
-
-\- Business Overview
-
-\- Mismatch Explorer
-
-\- Vendor Risk Analysis
-
-\- Combined Vendor Risk Intelligence
-
-\- Vendor Investigation
-
-\- AI Anomaly Detection
-
-\- SQL Insights
-
-\- Export Reports
-
-
-
-\## Demonstration Results
-
-
-
-\- 5,000 synthetic invoices
-
-\- 300 vendors
-
-\- 4,007 matched invoices
-
-\- 993 reconciliation exceptions
-
-\- 80.14% reconciliation match rate
-
-\- 150 machine-learning flagged anomalies
-
-
-
-\*These are demonstration dataset results, not real GST transaction statistics.\*
-
-
-
-\## Installation and Setup
-
-
-
-\### 1. Requirements
-
-\- Python
-
-\- PostgreSQL
-
-\- Git (optional)
-
-
-
-\### 2. Install dependencies
-
-
-
-```powershell
-
-python -m venv .venv
-
-.\\.venv\\Scripts\\Activate.ps1
-
-pip install -r requirements.txt
-
-```
-
-
-
-\### 3. Configure environment
-
-
-
-Copy `.env.example` to `.env` and configure your local PostgreSQL connection.
-
-
-
-Never upload `.env` or database passwords to GitHub.
-
-
-
-\### 4. Create database
-
-
-
-Create a PostgreSQL database named:
-
-
-
-```sql
-
-CREATE DATABASE gst\_invoice\_checker;
-
-```
-
-
-
-\### 5. Generate data and analysis
-
-
-
-Run these commands only if you need to regenerate the demonstration dataset:
-
-
-
-```powershell
-
-python src/generate\_data.py
-
-python src/reconciliation.py
-
-python src/vendor\_risk.py
-
-python -m src.anomaly\_detection
-
-```
-
-
-
-\### 6. Import data
-
-
-
-```powershell
-
-python import\_data.py
-
-```
-
-
-
-\### 7. Launch dashboard
-
-
-
-```powershell
-
-streamlit run app.py
-
-```
-
-
-
-\## Important Limitations
-
-
-
-\- Uses synthetic demonstration data.
-
-\- GSTIN checks validate format only, not official GST registration.
-
-\- Vendor risk scores are experimental indicators.
-
-\- Isolation Forest flags unusual patterns; an anomaly is not proof of fraud.
-
-\- Tax calculations are simplified for educational demonstration.
-
-
-
-\## Future Enhancements
-
-
-
-\- Integration with authorized GST data sources.
-
-\- OCR-based invoice extraction.
-
-\- Automated email alerts for unusual transactions.
-
-\- Advanced vendor risk models.
-
-\- Role-based access and audit logs.
-
-\- Cloud deployment.
-
-
-
-\## Author
-
-
-
-\*\*Vanshika Tyagi\*\*
-
-
-
-BCA | Data Analytics
-
-
-
-GitHub: \[tyagivanshika91-sudo](https://github.com/tyagivanshika91-sudo)
-
+The hosted demo uses synthetic data only. Its generated CSV files are runtime data and are not committed to the repository.
